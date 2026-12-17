@@ -23,13 +23,13 @@ Then in Alfred do the following:
 
 List of commands:
 
-- `ssbrb`: set status as BRB: asks for DND and to Close Slack
-- `ssfocus`: Focus  asks for DND and to Close Slack
-- `ssdnd`: Do not Disturb  asks for DND and to Close Slack
-- `ssmeeting`: In a Meeting  asks for DND and to Close Slack
-- `ssafk`: Away From Keyboard  asks to Close Slack
-- `sslunch`: Lunch time  asks to Close Slack
-- `ssclear`: Resets the status (and reopens Slack)
+- `ssbrb`: Be Right Back: asks for DND and to Close Slack
+- `ssfocus`: Focusing: asks for DND and to Close Slack
+- `ssmeeting`: In a Meeting: asks for DND and to Close Slack
+- `ssdnd`: Do Not Disturb: always sets DND, asks to Close Slack
+- `ssafk`: Away from Keyboard
+- `sslunch`: Lunch
+- `ssback`: Resets the status and DND (and reopens Slack)
 
 
 Result (of lunch command):
@@ -65,5 +65,8 @@ You can connect directly this Args&Vars to `Main Script` if all the fields are s
 
 There's a python script that handles the update of the statuses.
 
-# Extra
-There are some tasks that I personally use to change my logs in my self-logging system. You can ignore them.
+# Requirements
+The scripts run on the macOS system Python 3 (`/usr/bin/python3`, installed with the
+Xcode Command Line Tools: `xcode-select --install`) and use only the standard library,
+so they run natively on Apple Silicon without Rosetta. Notifications are shown via
+`osascript` and the Slack token is stored in the login keychain.

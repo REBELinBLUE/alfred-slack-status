@@ -1,49 +1,34 @@
 # encoding: utf-8
 
-import sys
-sys.path.append("./lib")
-from workflow import Workflow, ICON_WARNING, ICON_INFO, web, Variables
-import os
-import datetime
-import calendar
 import argparse
-import requests
+import sys
 
-log = None
-
-from workflow.notify import notify
-from workflow import  PasswordNotFound
+from slack_common import notify, save_password, delete_password, get_password
 
 
-def main(wf):
-    log = wf.logger
+def main(argv):
     parser = argparse.ArgumentParser()
-    parser.add_argument('token', nargs="?")
+    parser.add_argument('token', nargs='?')
     parser.add_argument('--clear', dest='clear', default=False,
                         action='store_true')
     parser.add_argument('--echo', dest='echo', default=False,
                         action='store_true')
-    args = parser.parse_args(wf.args)
-    if args.clear:
-        try:
-            wf.delete_password('slack_token')
-        except PasswordNotFound :
-            pass
-        notify('Deleted.', 'Token deleted')
+    args = parser.parse_args(argv)
 
-        return 0
+    if args.clear:
+        delete_password()
+        notify('Deleted.', 'Token deleted')
     elif args.token:
-            wf.save_password('slack_token', args.token)
-            notify('Saved.',
-                   'Token saved')
-            return 0
+        save_password(args.token)
+        notify('Saved.', 'Token saved')
     elif args.echo:
-        log.debug(wf.get_password('slack_token'))
+        print(get_password() or '', file=sys.stderr)
     else:
         notify('Problem in saving the token.',
-               'Please use slacksetup to set your Slack API key. Received %s' % args.token)
-        return 0
+               'Please use slacksetup to set your Slack API key. Received %s'
+               % args.token)
+    return 0
 
-if __name__ == u"__main__":
-    wf = Workflow()
-    sys.exit(wf.run(main))
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
