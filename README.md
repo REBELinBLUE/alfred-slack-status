@@ -13,7 +13,10 @@ Then in Alfred do the following:
 - A redirect to a page will show you your token, it's `xoxp-..`
 - Copy the token
 - run `sssetup` but select "paste token" and add the token as parameter of that action
-- a notification that token has been saved is shown.
+- the token is checked with Slack before it is saved, and a notification shows the result:
+  "Token saved" with the user and workspace it belongs to, or "Token not saved" with Slack's error
+- run the "paste token" action with no token to check the saved token at any time,
+  or with `--clear` to remove it
 
 # Usage:
 

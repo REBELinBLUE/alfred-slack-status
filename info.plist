@@ -21,6 +21,19 @@
 				<false/>
 			</dict>
 		</array>
+		<key>0960DE39-0CFB-4E85-BD8A-B4E908A9FC73</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>4EF68DDC-2D1B-442B-AAF5-803145ABE11C</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 		<key>105E954A-4799-4859-8980-34EBC65037FB</key>
 		<array>
 			<dict>
@@ -1003,11 +1016,11 @@
 			<key>config</key>
 			<dict>
 				<key>argumenttype</key>
-				<integer>0</integer>
+				<integer>1</integer>
 				<key>keyword</key>
 				<string>hide-sssetup</string>
 				<key>subtext</key>
-				<string>Use --clear to clear the data</string>
+				<string>Paste your xoxp- token to save it, leave empty to check it, or --clear</string>
 				<key>text</key>
 				<string>Setup Slack Status: Paste the token as argument</string>
 				<key>withspace</key>
@@ -1362,6 +1375,27 @@ end alfred_script</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<false/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>{var:SETUP_TEXT}</string>
+				<key>title</key>
+				<string>{var:SETUP_TITLE}</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>4EF68DDC-2D1B-442B-AAF5-803145ABE11C</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string></string>
@@ -1493,6 +1527,15 @@ end alfred_script</string>
 			<real>345.0</real>
 			<key>ypos</key>
 			<real>155.0</real>
+		</dict>
+		<key>4EF68DDC-2D1B-442B-AAF5-803145ABE11C</key>
+		<dict>
+			<key>colorindex</key>
+			<integer>4</integer>
+			<key>xpos</key>
+			<integer>515</integer>
+			<key>ypos</key>
+			<real>955.0</real>
 		</dict>
 		<key>5139E7EF-1A39-4662-876F-3367C17F1368</key>
 		<dict>
