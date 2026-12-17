@@ -1,18 +1,35 @@
-This workflow allows you to set your slack status via Alfred.
+This workflow allows you to set your Slack status via Alfred.
 
-It has pre-defined set of statuses, but by modifying the workflow you can add yours.
+It has a pre-defined set of statuses, but by modifying the workflow you can add your own.
+
+# Requirements
+- Alfred with the Powerpack. The self-hiding setup keywords have been tested on Alfred 6.0.6.
+- The macOS system Python 3 (`/usr/bin/python3`), installed with the Xcode Command Line
+  Tools: `xcode-select --install`. The scripts use only the standard library, so they run
+  natively on Apple Silicon without Rosetta.
+
+The Slack token is stored in the login keychain.
+
+# Installation
+Zip the repository contents (not the folder itself) and give the file a `.alfredworkflow`
+extension, then open it:
+
+```sh
+zip -r slack-status.alfredworkflow . -x '.git/*' 'doc/*'
+open slack-status.alfredworkflow
+```
 
 # Setup
-Since Slack has changed auth flow, you have to add this app to your Slack and perform an Oauth Login 
+Since Slack has changed its auth flow, you have to add this app to your Slack and perform an OAuth login
 
 <a href="https://slack.com/oauth/v2/authorize?client_id=3091729876.2525836761175&scope=&user_scope=users.profile:write,dnd:write,users:write"><img alt="Add to Slack" height="40" width="139" src="https://platform.slack-edge.com/img/add_to_slack.png" srcSet="https://platform.slack-edge.com/img/add_to_slack.png 1x, https://platform.slack-edge.com/img/add_to_slack@2x.png 2x" /></a>
 
 Then in Alfred do the following:
 
-- `sssetup` and init the Oauth operation, the slack webpage will open and you will be prompted with Oauth
-- A redirect to a page will show you your token, it's `xoxp-..`
-- Copy the token
-- run `sssetup` but select "paste token" and add the token as parameter of that action
+- run `sssetup` and start the OAuth process: the Slack webpage will open and ask you to authorise the app
+- you are redirected to a page that shows your token, it starts with `xoxp-`
+- copy the token
+- run `sssetup` again, select "paste token" and add the token as the argument of that action
 - the token is checked with Slack before it is saved, and a notification shows the result:
   "Token saved" with the user and workspace it belongs to, or "Token not saved" with Slack's error
 - once a working token is saved, the `sssetup` keywords hide themselves. They come back
@@ -23,68 +40,75 @@ Then in Alfred do the following:
   or with `--clear` to remove it
 
 ## Upgrading from an earlier version
-Your existing token is kept: it stays in the same keychain entry, so there is no need to
-paste it again. After installing, `sssetup` is visible until the token has been checked once.
-Run `sssetup`, select "paste token" and press enter without a token: the saved token is
-checked with Slack, a "Token OK" notification is shown and the setup keywords hide themselves.
+If you replace an earlier version of this workflow (same bundle ID), your existing token is
+kept: it stays in the same keychain entry, so there is no need to paste it again. The token is
+stored under the workflow's bundle ID, so a copy installed with a different bundle ID needs the
+token set up again.
+
+After installing, `sssetup` is visible until the token has been checked once. Run `sssetup`,
+select "paste token" and press enter without a token: the saved token is checked with Slack,
+a "Token OK" notification is shown and the setup keywords hide themselves.
 
 ## Exporting the workflow
 Hiding the setup keywords stores an empty `setup_keyword` in the workflow, so a copy exported
 after setup starts with them hidden. They come back the first time a status is set without a
 working token, or you can set `setup_keyword` to `sssetup` before exporting.
 
-# Usage:
-
+# Usage
 
 ![Usage screenshot](doc/commands.png)
 
+_Screenshots are from the original version of the workflow; the keywords below are current._
 
 List of commands:
 
-- `ssbrb`: Be Right Back: asks for DND and to Close Slack
-- `ssfocus`: Focusing: asks for DND and to Close Slack
-- `ssmeeting`: In a Meeting: asks for DND and to Close Slack
-- `ssdnd`: Do Not Disturb: always sets DND, asks to Close Slack
-- `ssafk`: Away from Keyboard
-- `sslunch`: Lunch
-- `ssback`: Resets the status and DND (and reopens Slack)
+- `ssbrb`: Be Right Back: asks whether to turn on Do Not Disturb and whether to close Slack
+- `ssfocus`: Focusing: asks whether to turn on Do Not Disturb and whether to close Slack
+- `ssmeeting`: In a Meeting: asks whether to turn on Do Not Disturb and whether to close Slack
+- `ssdnd`: Do Not Disturb: always turns on Do Not Disturb, asks whether to close Slack
+- `ssafk`: Away from Keyboard: sets the status straight away
+- `sslunch`: Lunch: sets the status straight away
+- `ssback`: clears the status, sets your presence back to automatic and reopens Slack
 
-
-Result (of lunch command):
+Result (of the lunch command):
 
 ![Usage screenshot](doc/status.png)
 
 ## Details
-The statuses ask (via filter list) for DND: this means that the snooze is set to false aka you don't get notifications.
+Turning on Do Not Disturb snoozes Slack notifications for the same number of minutes as the status.
 
-Some of them also asks if you want to close Slack app. If so it will be reopened as soon as the status expires.
+Closing Slack quits the app and reopens it when the status expires, with a notification when it
+is closed and when it is reopened.
 
-e.g. `ssbrb` > `yes` > `yes` : will set the BRB, set the snooze and close the Slack app. After 10 minutes (that's the default for that status) the status and snooze will be reset. The slack App will be opened automatically.
+e.g. `ssbrb` > `yes` > `yes`: sets the BRB status, snoozes notifications and quits Slack. After
+10 minutes (the default for that status) the status expires, the snooze ends and Slack is reopened.
 
-In fact, each status has a default duration, but you can also specify your duration by inputing the number in minutes, e.g. `ssbrb 15` will set BRB for 15 minutes.
+Each status has a default duration, but you can give your own in minutes, e.g. `ssbrb 15` sets
+BRB for 15 minutes.
 
-**NOTE: if you specify `0` it will not be reset and slack will not automatically be reopened. Slack statuses expire at 00:00.**
+**NOTE: with `0` minutes the status has no expiry, so it stays until you change it or run `ssback`,
+and if you close Slack it is not reopened automatically. `0` has not been tested together with
+Do Not Disturb.**
 
+# Editing existing statuses or adding others
 
-#Editing existing statuses or adding others. 
+All status settings are in the Arg and Vars object that follows each command. The fields are:
 
-All status settings are in the Arg&Vars object that follows each command, the fields are:
-
-- `default`: the default minutes that applies to that status
-- `dnd`: set `--dnd` if you want the dnd (usually this is asked in the second step, but you can skip that and force the dnd)
-- `close`: set `--close` if you want to close the App(usually this is asked in the second step, but you can skip that and force the app to be closed)
-- `icons`: the icon for the status
+- `default`: the default minutes for that status
+- `dnd`: set `--dnd` to always turn on Do Not Disturb (usually this is asked in the second step,
+  but you can skip that question and force it)
+- `close`: set `--close` to always close Slack (usually this is asked after the Do Not Disturb
+  question, but you can skip that and force the app to be closed)
+- `icon`: the emoji for the status, e.g. `:fries:`
 - `text`: the text for the status
-- `minutes`: `{query}` : this is needed to pass the minutes to the script
+- `minutes`: `{query}`: this is needed to pass the minutes to the script
 
-You can modify existing or creating a new one.
+You can modify existing statuses or create new ones.
 
-You can connect directly this Args&Vars to `Main Script` if all the fields are set.
+If all the fields are set, you can connect an Arg and Vars object directly to the
+`slack_status.py` Run Script object.
 
-There's a python script that handles the update of the statuses.
-
-# Requirements
-The scripts run on the macOS system Python 3 (`/usr/bin/python3`, installed with the
-Xcode Command Line Tools: `xcode-select --install`) and use only the standard library,
-so they run natively on Apple Silicon without Rosetta. Notifications are shown via
-`osascript` and the Slack token is stored in the login keychain.
+# How it works
+`slack_status.py` updates the status through the Slack Web API, and `slack_setup.py` checks and
+stores the token. Setup results and the close/reopen messages are shown as Alfred notifications;
+errors when setting a status are shown with `osascript`.
