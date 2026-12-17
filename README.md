@@ -22,6 +22,17 @@ Then in Alfred do the following:
 - while visible, run the "paste token" action with no token to check the saved token,
   or with `--clear` to remove it
 
+## Upgrading from an earlier version
+Your existing token is kept: it stays in the same keychain entry, so there is no need to
+paste it again. After installing, `sssetup` is visible until the token has been checked once.
+Run `sssetup`, select "paste token" and press enter without a token: the saved token is
+checked with Slack, a "Token OK" notification is shown and the setup keywords hide themselves.
+
+## Exporting the workflow
+Hiding the setup keywords stores an empty `setup_keyword` in the workflow, so a copy exported
+after setup starts with them hidden. They come back the first time a status is set without a
+working token, or you can set `setup_keyword` to `sssetup` before exporting.
+
 # Usage:
 
 
