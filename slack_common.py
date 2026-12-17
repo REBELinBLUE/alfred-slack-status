@@ -17,6 +17,14 @@ SERVICE = os.environ.get('alfred_workflow_bundleid',
                          'com.stefanotranquillini.alfred.slackstatus')
 ACCOUNT = 'slack_token'
 
+# The setup keywords use {var:setup_keyword}. Blanking it hides them once a
+# working token is saved; setting it back shows them again.
+SETUP_KEYWORD = 'sssetup'
+
+# Slack errors that mean the token itself is bad and setup is needed again.
+AUTH_ERRORS = ('invalid_auth', 'not_authed', 'token_revoked',
+               'token_expired', 'account_inactive')
+
 
 def notify(title, text=''):
     # Pass values as argv so no AppleScript escaping is needed.
@@ -24,6 +32,21 @@ def notify(title, text=''):
               'display notification (item 2 of argv) with title (item 1 of argv)\n'
               'end run')
     subprocess.run(['osascript', '-e', script, title, text[:250]],
+                   capture_output=True)
+
+
+def set_setup_keyword(visible):
+    """Show (sssetup) or hide (blank) the setup keywords. Only under Alfred."""
+    bundleid = os.environ.get('alfred_workflow_bundleid')
+    if not bundleid:
+        return
+    script = ('on run argv\n'
+              'tell application id "com.runningwithcrayons.Alfred" to '
+              'set configuration "setup_keyword" to value (item 1 of argv) '
+              'in workflow (item 2 of argv) with exportable\n'
+              'end run')
+    subprocess.run(['osascript', '-e', script,
+                    SETUP_KEYWORD if visible else '', bundleid],
                    capture_output=True)
 
 

@@ -6,7 +6,8 @@ import datetime
 import os
 import sys
 
-from slack_common import notify, get_password, slack, variables
+from slack_common import notify, get_password, slack, variables, \
+    set_setup_keyword, AUTH_ERRORS
 
 
 def convert_minutes_to_epoch(mins):
@@ -15,7 +16,11 @@ def convert_minutes_to_epoch(mins):
     return calendar.timegm(future.timetuple())
 
 
-def fail(title, text):
+def fail(title, text, auth_error=False):
+    if auth_error:
+        # the token is missing or no longer works: bring setup back
+        set_setup_keyword(True)
+        text = 'Use sssetup to set your Slack token. ' + text
     notify(title, text)
     print(variables('arg', FAILED=1))
     return 1
@@ -43,14 +48,14 @@ def main(argv):
 
     token = get_password()
     if not token:
-        return fail('No API key set.',
-                    'Please use `sssetup` to set your Slack token.')
+        return fail('No Slack token set.', '', auth_error=True)
 
     out = None
     try:
         res, body = slack('users.profile.set', token, json_body=data)
         if not res.get('ok'):
-            return fail('Error making the call for profile', body)
+            return fail('Error making the call for profile', body,
+                        res.get('error') in AUTH_ERRORS)
 
         # dnd set reset and close slack
         if args.dnd:

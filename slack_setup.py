@@ -10,7 +10,7 @@ import argparse
 import sys
 
 from slack_common import save_password, delete_password, get_password, \
-    slack, variables
+    slack, variables, set_setup_keyword
 
 
 def check(token):
@@ -37,6 +37,7 @@ def main(argv):
 
     if args.clear:
         delete_password()
+        set_setup_keyword(True)
         title, text, failed = 'Token deleted', 'The Slack token was removed', 0
     elif args.echo:
         print(get_password() or '', file=sys.stderr)
@@ -46,7 +47,8 @@ def main(argv):
         ok, msg = check(token)
         if ok:
             save_password(token)
-            title, text, failed = 'Token saved', msg, 0
+            set_setup_keyword(False)
+            title, text, failed = 'Token saved', msg + ' (sssetup is now hidden)', 0
         else:
             title, text, failed = 'Token not saved', msg, 1
     else:
@@ -57,6 +59,8 @@ def main(argv):
                 'Run the setup again and paste your xoxp- token', 1
         else:
             ok, msg = check(token)
+            if ok:
+                set_setup_keyword(False)
             title, text, failed = ('Token OK' if ok else 'Token not working'), msg, int(not ok)
 
     print(variables(text, SETUP_TITLE=title, SETUP_TEXT=text, FAILED=failed))

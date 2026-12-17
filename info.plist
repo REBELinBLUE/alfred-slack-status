@@ -953,7 +953,7 @@
 				<key>argumenttype</key>
 				<integer>2</integer>
 				<key>keyword</key>
-				<string>hide-sssetup</string>
+				<string>{var:setup_keyword}</string>
 				<key>subtext</key>
 				<string></string>
 				<key>text</key>
@@ -1018,7 +1018,7 @@
 				<key>argumenttype</key>
 				<integer>1</integer>
 				<key>keyword</key>
-				<string>hide-sssetup</string>
+				<string>{var:setup_keyword}</string>
 				<key>subtext</key>
 				<string>Paste your xoxp- token to save it, leave empty to check it, or --clear</string>
 				<key>text</key>
@@ -1760,6 +1760,11 @@ end alfred_script</string>
 	</dict>
 	<key>userconfigurationconfig</key>
 	<array/>
+	<key>variables</key>
+	<dict>
+		<key>setup_keyword</key>
+		<string>sssetup</string>
+	</dict>
 	<key>version</key>
 	<string>0.3.0</string>
 	<key>webaddress</key>

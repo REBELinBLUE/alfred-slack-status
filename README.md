@@ -15,7 +15,11 @@ Then in Alfred do the following:
 - run `sssetup` but select "paste token" and add the token as parameter of that action
 - the token is checked with Slack before it is saved, and a notification shows the result:
   "Token saved" with the user and workspace it belongs to, or "Token not saved" with Slack's error
-- run the "paste token" action with no token to check the saved token at any time,
+- once a working token is saved, the `sssetup` keywords hide themselves. They come back
+  automatically if Slack later rejects the token (or there is none), and you can bring
+  them back yourself by setting the workflow's `setup_keyword` environment variable to
+  `sssetup` in Alfred Preferences
+- while visible, run the "paste token" action with no token to check the saved token,
   or with `--clear` to remove it
 
 # Usage:
