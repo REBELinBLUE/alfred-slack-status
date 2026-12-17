@@ -68,7 +68,8 @@ List of commands:
 - `ssdnd`: Do Not Disturb: always turns on Do Not Disturb, asks whether to close Slack
 - `ssafk`: Away from Keyboard: sets the status straight away
 - `sslunch`: Lunch: sets the status straight away
-- `ssback`: clears the status, sets your presence back to automatic and reopens Slack
+- `ssback`: clears the status, ends any Do Not Disturb snooze, sets your presence back to
+  automatic and reopens Slack
 
 Result (of the lunch command):
 
@@ -86,9 +87,9 @@ e.g. `ssbrb` > `yes` > `yes`: sets the BRB status, snoozes notifications and qui
 Each status has a default duration, but you can give your own in minutes, e.g. `ssbrb 15` sets
 BRB for 15 minutes.
 
-**NOTE: with `0` minutes the status has no expiry, so it stays until you change it or run `ssback`,
-and if you close Slack it is not reopened automatically. `0` has not been tested together with
-Do Not Disturb.**
+**NOTE: with `0` minutes the status has no expiry, so it stays until you change it or run `ssback`.
+Do Not Disturb, if chosen, snoozes notifications until midnight, and if you close Slack it is not
+reopened automatically.**
 
 # Editing existing statuses or adding others
 

@@ -16,6 +16,13 @@ def convert_minutes_to_epoch(mins):
     return calendar.timegm(future.timetuple())
 
 
+def minutes_until_midnight():
+    now = datetime.datetime.now()
+    midnight = (now + datetime.timedelta(days=1)).replace(
+        hour=0, minute=0, second=0, microsecond=0)
+    return max(1, int((midnight - now).total_seconds() // 60))
+
+
 def fail(title, text, auth_error=False):
     if auth_error:
         # the token is missing or no longer works: bring setup back
@@ -59,8 +66,14 @@ def main(argv):
 
         # dnd set reset and close slack
         if args.dnd:
+            # Slack treats num_minutes=0 as "end the snooze". That is what
+            # ssback (--reset) wants; for a status with no expiry, snooze
+            # until midnight instead.
+            snooze = args.minutes
+            if not snooze and not args.reset:
+                snooze = minutes_until_midnight()
             res, body = slack('dnd.setSnooze', token,
-                              params={'num_minutes': args.minutes},
+                              params={'num_minutes': snooze},
                               http_method='GET')
             if not res.get('ok'):
                 return fail('Error making the call for snooze', body)
