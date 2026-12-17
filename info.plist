@@ -955,7 +955,7 @@
 				<key>keyword</key>
 				<string>{var:setup_keyword}</string>
 				<key>subtext</key>
-				<string></string>
+				<string>Opens Slack to authorise the app (your own app if slack_app_id is configured)</string>
 				<key>text</key>
 				<string>Setup Slack Status: Start Oauth process</string>
 				<key>withspace</key>
@@ -1759,7 +1759,29 @@ end alfred_script</string>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
-	<array/>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>A0123456789</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Optional. The App ID (starts with A) of your own Slack app. When set, the setup OAuth step opens that app's OAuth &amp; Permissions page instead of the original author's app.</string>
+			<key>label</key>
+			<string>Your Slack app ID</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>slack_app_id</string>
+		</dict>
+	</array>
 	<key>variables</key>
 	<dict>
 		<key>setup_keyword</key>

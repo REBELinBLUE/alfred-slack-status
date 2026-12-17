@@ -39,6 +39,29 @@ Then in Alfred do the following:
 - while visible, run the "paste token" action with no token to check the saved token,
   or with `--clear` to remove it
 
+## Using your own Slack app
+By default `sssetup` uses the original author's Slack app, and the page that shows your token
+after authorising is run by that author. You can create your own Slack app instead, so the
+token comes straight from Slack. This is also the way to go if your workspace only allows
+approved apps: an admin can approve yours.
+
+1. Go to <https://api.slack.com/apps>, click **Create New App** and choose **From a manifest**.
+2. Pick your workspace, then paste the contents of [`slack-app-manifest.json`](slack-app-manifest.json)
+   (switch the editor to JSON) and click **Create**. The manifest asks only for the user scopes
+   the workflow needs: `users.profile:write` (status), `dnd:write` (Do Not Disturb) and
+   `users:write` (presence), and keeps token rotation off so the token does not expire.
+3. On the app's **Basic Information** page, copy the **App ID** (it starts with `A`).
+4. In Alfred Preferences, right-click the Slack Status workflow, choose **Configure Workflow…**
+   and paste the App ID into **Your Slack app ID**.
+5. Run `sssetup` and start the OAuth process. With the App ID set, this opens your app's
+   **OAuth & Permissions** page. Click **Install to Workspace** (or **Reinstall**), allow the
+   permissions, and copy the **User OAuth Token** (`xoxp-…`). If your workspace needs admin
+   approval, request it and come back here once the app is approved.
+6. Run `sssetup` again, select "paste token" and paste the token, as above.
+
+You only need to do this once: the token does not expire unless you uninstall the app, change
+its scopes or turn on token rotation.
+
 ## Upgrading from an earlier version
 If you replace an earlier version of this workflow (same bundle ID), your existing token is
 kept: it stays in the same keychain entry, so there is no need to paste it again. The token is
